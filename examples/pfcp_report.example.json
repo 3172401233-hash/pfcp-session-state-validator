@@ -1,0 +1,1256 @@
+{
+  "schema_version": "pfcp-state-report/1.0",
+  "tool": "pfcp-session-state-validator",
+  "network_access": false,
+  "control_plane_vs_user_plane": {
+    "principle": "A REQUEST_ACCEPTED establishment only proves the control message was accepted; business traffic is allowed only when the user-plane rule set is fully installed at the desired versions and verified.",
+    "incomplete_session_business_traffic": "ZERO",
+    "first_packet_sla_limit_ms": 2000
+  },
+  "summary": {
+    "node_count": 2,
+    "association_count": 2,
+    "session_count": 3,
+    "healthy_session_count": 0,
+    "partial_session_count": 1,
+    "failed_session_count": 0,
+    "rebuild_required_session_count": 1,
+    "blacklisted_session_count": 1,
+    "missing_rule_count": 7,
+    "replayable_association_count": 1,
+    "rebuild_association_count": 1,
+    "traffic_allowed_session_count": 0,
+    "control_plane_accepted_session_count": 3,
+    "user_plane_ready_session_count": 0,
+    "traffic_blocked_session_count": 3,
+    "quarantined_session_count": 1,
+    "duplicate_session_group_count": 0,
+    "duplicate_record_count": 0,
+    "worst_case_first_packet_ms": 675,
+    "recovery_sla_all_within_limit": true,
+    "overall_status": "CRITICAL"
+  },
+  "associations": [
+    {
+      "association_id": "assoc-shanghai-01",
+      "node_id": "upf-shanghai-01",
+      "state": "UP",
+      "restart_counter": 7,
+      "previous_restart_counter": 7,
+      "state_preserved": true,
+      "restart_classification": "REPLAYABLE",
+      "replayable": true,
+      "rebuild_required": false,
+      "latest_event_type": "ASSOCIATION_RECONNECTED"
+    },
+    {
+      "association_id": "assoc-beijing-02",
+      "node_id": "upf-beijing-02",
+      "state": "UP",
+      "restart_counter": 3,
+      "previous_restart_counter": 2,
+      "state_preserved": false,
+      "restart_classification": "REBUILD_REQUIRED",
+      "replayable": false,
+      "rebuild_required": true,
+      "latest_event_type": "PFCP_NODE_RESTART"
+    }
+  ],
+  "sessions": [
+    {
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "association_id": "assoc-shanghai-01",
+      "association_state": "UP",
+      "priority": 100,
+      "status": "PARTIAL",
+      "establishment_accepted": true,
+      "establishment_cause": "REQUEST_ACCEPTED",
+      "complete": false,
+      "recovery_attempts": 1,
+      "repeated_rule_result_count": 0,
+      "blacklisted": false,
+      "blacklist_reasons": [],
+      "restart_classification": "REPLAYABLE",
+      "traffic_gate": {
+        "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+        "node_id": "upf-shanghai-01",
+        "session_id": "sess-shanghai-partial-001",
+        "association_id": "assoc-shanghai-01",
+        "control_plane_accepted": true,
+        "user_plane_ready": false,
+        "traffic_allowed": false,
+        "decision": "DROP_ALL",
+        "gate_mode": "CLOSED",
+        "gate_action": "CLOSE_GATE_DROP_ALL",
+        "traffic_action": "DROP_ALL",
+        "business_traffic": "ZERO",
+        "reopens_after_verify": true,
+        "reason_codes": [
+          "RULE_FAILED",
+          "RULE_MISSING",
+          "RULE_STALE_VERSION",
+          "DEPENDENCY_STALE_VERSION",
+          "DEPENDENCY_MISSING"
+        ],
+        "reasons": [
+          "PDR pdr-downlink-002 is FAILED",
+          "FAR far-downlink-002 is MISSING",
+          "QER qer-qos-6 is STALE_VERSION",
+          "PDR pdr-uplink-001 depends on QER qer-qos-6 with status STALE_VERSION",
+          "PDR pdr-downlink-002 depends on FAR far-downlink-002 with status MISSING",
+          "PDR pdr-downlink-002 depends on QER qer-qos-6 with status STALE_VERSION"
+        ],
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-partial-001"
+      },
+      "rules": [
+        {
+          "kind": "PDR",
+          "rule_id": "pdr-uplink-001",
+          "desired_version": 1,
+          "status": "INSTALLED",
+          "reason": "Latest PFCP rule result accepted",
+          "severity": "CRITICAL",
+          "current_version": 1,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {
+            "FAR": [
+              "far-uplink-001"
+            ],
+            "QER": [
+              "qer-qos-6"
+            ]
+          }
+        },
+        {
+          "kind": "PDR",
+          "rule_id": "pdr-downlink-002",
+          "desired_version": 1,
+          "status": "FAILED",
+          "reason": "PFCP rule result rejected: TEMPORARY_FAILURE",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "TEMPORARY_FAILURE",
+          "references": {
+            "FAR": [
+              "far-downlink-002"
+            ],
+            "QER": [
+              "qer-qos-6"
+            ]
+          }
+        },
+        {
+          "kind": "FAR",
+          "rule_id": "far-uplink-001",
+          "desired_version": 1,
+          "status": "INSTALLED",
+          "reason": "Latest PFCP rule result accepted",
+          "severity": "CRITICAL",
+          "current_version": 1,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {}
+        },
+        {
+          "kind": "FAR",
+          "rule_id": "far-downlink-002",
+          "desired_version": 1,
+          "status": "MISSING",
+          "reason": "No accepted PFCP rule result or active observed installation",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "",
+          "references": {}
+        },
+        {
+          "kind": "QER",
+          "rule_id": "qer-qos-6",
+          "desired_version": 2,
+          "status": "STALE_VERSION",
+          "reason": "PFCP rule result failed with RESOURCE_LIMIT; active rule remains at version 1, desired version 2",
+          "severity": "CRITICAL",
+          "current_version": 1,
+          "active": true,
+          "last_cause": "RESOURCE_LIMIT",
+          "references": {}
+        }
+      ],
+      "missing_rules": [
+        {
+          "node_id": "upf-shanghai-01",
+          "session_id": "sess-shanghai-partial-001",
+          "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+          "association_id": "assoc-shanghai-01",
+          "kind": "PDR",
+          "rule_id": "pdr-downlink-002",
+          "status": "FAILED",
+          "issue": "FAILED",
+          "severity": "CRITICAL",
+          "desired_version": 1,
+          "current_version": null,
+          "active": false,
+          "last_cause": "TEMPORARY_FAILURE",
+          "reason": "PFCP rule result rejected: TEMPORARY_FAILURE",
+          "recommended_action": "INSTALL_PDR"
+        },
+        {
+          "node_id": "upf-shanghai-01",
+          "session_id": "sess-shanghai-partial-001",
+          "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+          "association_id": "assoc-shanghai-01",
+          "kind": "FAR",
+          "rule_id": "far-downlink-002",
+          "status": "MISSING",
+          "issue": "MISSING",
+          "severity": "CRITICAL",
+          "desired_version": 1,
+          "current_version": null,
+          "active": false,
+          "last_cause": "",
+          "reason": "No accepted PFCP rule result or active observed installation",
+          "recommended_action": "INSTALL_FAR"
+        },
+        {
+          "node_id": "upf-shanghai-01",
+          "session_id": "sess-shanghai-partial-001",
+          "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+          "association_id": "assoc-shanghai-01",
+          "kind": "QER",
+          "rule_id": "qer-qos-6",
+          "status": "STALE_VERSION",
+          "issue": "STALE_VERSION",
+          "severity": "CRITICAL",
+          "desired_version": 2,
+          "current_version": 1,
+          "active": true,
+          "last_cause": "RESOURCE_LIMIT",
+          "reason": "PFCP rule result failed with RESOURCE_LIMIT; active rule remains at version 1, desired version 2",
+          "recommended_action": "UPDATE_QER"
+        }
+      ],
+      "obsolete_rules": [
+        {
+          "kind": "QER",
+          "rule_id": "qer-legacy-default",
+          "desired_version": 1,
+          "status": "OBSOLETE_ACTIVE",
+          "reason": "Active rule is absent from the desired rule set and may affect old traffic",
+          "severity": "WARNING",
+          "current_version": 1,
+          "active": true,
+          "last_cause": "",
+          "references": {}
+        }
+      ],
+      "dependency_issues": [
+        {
+          "pdr_id": "pdr-uplink-001",
+          "dependency_kind": "QER",
+          "rule_id": "qer-qos-6",
+          "issue": "DEPENDENCY_STALE_VERSION",
+          "reason": "PDR pdr-uplink-001 depends on QER qer-qos-6 with status STALE_VERSION"
+        },
+        {
+          "pdr_id": "pdr-downlink-002",
+          "dependency_kind": "FAR",
+          "rule_id": "far-downlink-002",
+          "issue": "DEPENDENCY_MISSING",
+          "reason": "PDR pdr-downlink-002 depends on FAR far-downlink-002 with status MISSING"
+        },
+        {
+          "pdr_id": "pdr-downlink-002",
+          "dependency_kind": "QER",
+          "rule_id": "qer-qos-6",
+          "issue": "DEPENDENCY_STALE_VERSION",
+          "reason": "PDR pdr-downlink-002 depends on QER qer-qos-6 with status STALE_VERSION"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "association_id": "assoc-beijing-02",
+      "association_state": "UP",
+      "priority": 90,
+      "status": "REBUILD_REQUIRED",
+      "establishment_accepted": true,
+      "establishment_cause": "REQUEST_ACCEPTED",
+      "complete": false,
+      "recovery_attempts": 0,
+      "repeated_rule_result_count": 0,
+      "blacklisted": false,
+      "blacklist_reasons": [],
+      "restart_classification": "REBUILD_REQUIRED",
+      "traffic_gate": {
+        "session_key": "upf-beijing-02/sess-beijing-restart-002",
+        "node_id": "upf-beijing-02",
+        "session_id": "sess-beijing-restart-002",
+        "association_id": "assoc-beijing-02",
+        "control_plane_accepted": true,
+        "user_plane_ready": false,
+        "traffic_allowed": false,
+        "decision": "DROP_ALL",
+        "gate_mode": "CLOSED",
+        "gate_action": "CLOSE_GATE_DROP_ALL",
+        "traffic_action": "DROP_ALL",
+        "business_traffic": "ZERO",
+        "reopens_after_verify": true,
+        "reason_codes": [
+          "REBUILD_REQUIRED"
+        ],
+        "reasons": [
+          "Restart invalidated the user-plane rule state; the session must be fully rebuilt and verified before traffic is allowed"
+        ],
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "idempotency_key": "traffic-gate::upf-beijing-02/sess-beijing-restart-002"
+      },
+      "rules": [
+        {
+          "kind": "PDR",
+          "rule_id": "pdr-bj-001",
+          "desired_version": 1,
+          "status": "LOST_AFTER_RESTART",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {
+            "FAR": [
+              "far-bj-001"
+            ],
+            "QER": [
+              "qer-bj-5qi-6"
+            ]
+          }
+        },
+        {
+          "kind": "FAR",
+          "rule_id": "far-bj-001",
+          "desired_version": 1,
+          "status": "LOST_AFTER_RESTART",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {}
+        },
+        {
+          "kind": "QER",
+          "rule_id": "qer-bj-5qi-6",
+          "desired_version": 2,
+          "status": "LOST_AFTER_RESTART",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "severity": "CRITICAL",
+          "current_version": 2,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {}
+        }
+      ],
+      "missing_rules": [
+        {
+          "node_id": "upf-beijing-02",
+          "session_id": "sess-beijing-restart-002",
+          "session_key": "upf-beijing-02/sess-beijing-restart-002",
+          "association_id": "assoc-beijing-02",
+          "kind": "PDR",
+          "rule_id": "pdr-bj-001",
+          "status": "LOST_AFTER_RESTART",
+          "issue": "LOST_AFTER_RESTART",
+          "severity": "CRITICAL",
+          "desired_version": 1,
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "recommended_action": "REBUILD_SESSION"
+        },
+        {
+          "node_id": "upf-beijing-02",
+          "session_id": "sess-beijing-restart-002",
+          "session_key": "upf-beijing-02/sess-beijing-restart-002",
+          "association_id": "assoc-beijing-02",
+          "kind": "FAR",
+          "rule_id": "far-bj-001",
+          "status": "LOST_AFTER_RESTART",
+          "issue": "LOST_AFTER_RESTART",
+          "severity": "CRITICAL",
+          "desired_version": 1,
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "recommended_action": "REBUILD_SESSION"
+        },
+        {
+          "node_id": "upf-beijing-02",
+          "session_id": "sess-beijing-restart-002",
+          "session_key": "upf-beijing-02/sess-beijing-restart-002",
+          "association_id": "assoc-beijing-02",
+          "kind": "QER",
+          "rule_id": "qer-bj-5qi-6",
+          "status": "LOST_AFTER_RESTART",
+          "issue": "LOST_AFTER_RESTART",
+          "severity": "CRITICAL",
+          "desired_version": 2,
+          "current_version": 2,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "reason": "Association/node restart invalidated this session's user-plane rule state",
+          "recommended_action": "REBUILD_SESSION"
+        }
+      ],
+      "obsolete_rules": [],
+      "dependency_issues": [
+        {
+          "pdr_id": "pdr-bj-001",
+          "dependency_kind": "FAR",
+          "rule_id": "far-bj-001",
+          "issue": "DEPENDENCY_LOST_AFTER_RESTART",
+          "reason": "PDR pdr-bj-001 depends on FAR far-bj-001 with status LOST_AFTER_RESTART"
+        },
+        {
+          "pdr_id": "pdr-bj-001",
+          "dependency_kind": "QER",
+          "rule_id": "qer-bj-5qi-6",
+          "issue": "DEPENDENCY_LOST_AFTER_RESTART",
+          "reason": "PDR pdr-bj-001 depends on QER qer-bj-5qi-6 with status LOST_AFTER_RESTART"
+        }
+      ],
+      "warnings": [
+        "Restart event for assoc-beijing-02 requires full session rebuild: PFCP_NODE_RESTART"
+      ]
+    },
+    {
+      "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "association_id": "assoc-shanghai-01",
+      "association_state": "UP",
+      "priority": 10,
+      "status": "BLACKLISTED",
+      "establishment_accepted": true,
+      "establishment_cause": "REQUEST_ACCEPTED",
+      "complete": false,
+      "recovery_attempts": 3,
+      "repeated_rule_result_count": 0,
+      "blacklisted": true,
+      "blacklist_reasons": [
+        "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+        "RECOVERY_ATTEMPTS_EXHAUSTED:3>=3"
+      ],
+      "restart_classification": "REPLAYABLE",
+      "traffic_gate": {
+        "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+        "node_id": "upf-shanghai-01",
+        "session_id": "sess-shanghai-blacklist-003",
+        "association_id": "assoc-shanghai-01",
+        "control_plane_accepted": true,
+        "user_plane_ready": false,
+        "traffic_allowed": false,
+        "decision": "QUARANTINE",
+        "gate_mode": "CLOSED",
+        "gate_action": "QUARANTINE_OR_DRAIN",
+        "traffic_action": "QUARANTINE_DRAIN",
+        "business_traffic": "ZERO",
+        "reopens_after_verify": false,
+        "reason_codes": [
+          "BLACKLISTED"
+        ],
+        "reasons": [
+          "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+          "RECOVERY_ATTEMPTS_EXHAUSTED:3>=3"
+        ],
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-blacklist-003"
+      },
+      "rules": [
+        {
+          "kind": "PDR",
+          "rule_id": "pdr-manual-003",
+          "desired_version": 1,
+          "status": "FAILED",
+          "reason": "PFCP rule result rejected: RESOURCE_LIMIT",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "RESOURCE_LIMIT",
+          "references": {
+            "FAR": [
+              "far-manual-003"
+            ],
+            "QER": [
+              "qer-manual-7"
+            ]
+          }
+        },
+        {
+          "kind": "FAR",
+          "rule_id": "far-manual-003",
+          "desired_version": 1,
+          "status": "INSTALLED",
+          "reason": "Latest PFCP rule result accepted",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {}
+        },
+        {
+          "kind": "QER",
+          "rule_id": "qer-manual-7",
+          "desired_version": 1,
+          "status": "INSTALLED",
+          "reason": "Latest PFCP rule result accepted",
+          "severity": "CRITICAL",
+          "current_version": null,
+          "active": false,
+          "last_cause": "REQUEST_ACCEPTED",
+          "references": {}
+        }
+      ],
+      "missing_rules": [
+        {
+          "node_id": "upf-shanghai-01",
+          "session_id": "sess-shanghai-blacklist-003",
+          "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+          "association_id": "assoc-shanghai-01",
+          "kind": "PDR",
+          "rule_id": "pdr-manual-003",
+          "status": "FAILED",
+          "issue": "FAILED",
+          "severity": "CRITICAL",
+          "desired_version": 1,
+          "current_version": null,
+          "active": false,
+          "last_cause": "RESOURCE_LIMIT",
+          "reason": "PFCP rule result rejected: RESOURCE_LIMIT",
+          "recommended_action": "INSTALL_PDR"
+        }
+      ],
+      "obsolete_rules": [],
+      "dependency_issues": [],
+      "warnings": []
+    }
+  ],
+  "missing_rules": [
+    {
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "association_id": "assoc-shanghai-01",
+      "kind": "PDR",
+      "rule_id": "pdr-downlink-002",
+      "status": "FAILED",
+      "issue": "FAILED",
+      "severity": "CRITICAL",
+      "desired_version": 1,
+      "current_version": null,
+      "active": false,
+      "last_cause": "TEMPORARY_FAILURE",
+      "reason": "PFCP rule result rejected: TEMPORARY_FAILURE",
+      "recommended_action": "INSTALL_PDR"
+    },
+    {
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "association_id": "assoc-shanghai-01",
+      "kind": "FAR",
+      "rule_id": "far-downlink-002",
+      "status": "MISSING",
+      "issue": "MISSING",
+      "severity": "CRITICAL",
+      "desired_version": 1,
+      "current_version": null,
+      "active": false,
+      "last_cause": "",
+      "reason": "No accepted PFCP rule result or active observed installation",
+      "recommended_action": "INSTALL_FAR"
+    },
+    {
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "association_id": "assoc-shanghai-01",
+      "kind": "QER",
+      "rule_id": "qer-qos-6",
+      "status": "STALE_VERSION",
+      "issue": "STALE_VERSION",
+      "severity": "CRITICAL",
+      "desired_version": 2,
+      "current_version": 1,
+      "active": true,
+      "last_cause": "RESOURCE_LIMIT",
+      "reason": "PFCP rule result failed with RESOURCE_LIMIT; active rule remains at version 1, desired version 2",
+      "recommended_action": "UPDATE_QER"
+    },
+    {
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "association_id": "assoc-beijing-02",
+      "kind": "PDR",
+      "rule_id": "pdr-bj-001",
+      "status": "LOST_AFTER_RESTART",
+      "issue": "LOST_AFTER_RESTART",
+      "severity": "CRITICAL",
+      "desired_version": 1,
+      "current_version": null,
+      "active": false,
+      "last_cause": "REQUEST_ACCEPTED",
+      "reason": "Association/node restart invalidated this session's user-plane rule state",
+      "recommended_action": "REBUILD_SESSION"
+    },
+    {
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "association_id": "assoc-beijing-02",
+      "kind": "FAR",
+      "rule_id": "far-bj-001",
+      "status": "LOST_AFTER_RESTART",
+      "issue": "LOST_AFTER_RESTART",
+      "severity": "CRITICAL",
+      "desired_version": 1,
+      "current_version": null,
+      "active": false,
+      "last_cause": "REQUEST_ACCEPTED",
+      "reason": "Association/node restart invalidated this session's user-plane rule state",
+      "recommended_action": "REBUILD_SESSION"
+    },
+    {
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "association_id": "assoc-beijing-02",
+      "kind": "QER",
+      "rule_id": "qer-bj-5qi-6",
+      "status": "LOST_AFTER_RESTART",
+      "issue": "LOST_AFTER_RESTART",
+      "severity": "CRITICAL",
+      "desired_version": 2,
+      "current_version": 2,
+      "active": false,
+      "last_cause": "REQUEST_ACCEPTED",
+      "reason": "Association/node restart invalidated this session's user-plane rule state",
+      "recommended_action": "REBUILD_SESSION"
+    },
+    {
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+      "association_id": "assoc-shanghai-01",
+      "kind": "PDR",
+      "rule_id": "pdr-manual-003",
+      "status": "FAILED",
+      "issue": "FAILED",
+      "severity": "CRITICAL",
+      "desired_version": 1,
+      "current_version": null,
+      "active": false,
+      "last_cause": "RESOURCE_LIMIT",
+      "reason": "PFCP rule result rejected: RESOURCE_LIMIT",
+      "recommended_action": "INSTALL_PDR"
+    }
+  ],
+  "blacklist_sessions": [
+    {
+      "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "association_id": "assoc-shanghai-01",
+      "reasons": [
+        "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+        "RECOVERY_ATTEMPTS_EXHAUSTED:3>=3"
+      ],
+      "recovery_attempts": 3,
+      "missing_rule_ids": [
+        "pdr-manual-003"
+      ],
+      "dependency_issues": [],
+      "recommended_action": "QUARANTINE_SESSION",
+      "manual_review_required": true
+    }
+  ],
+  "recovery_order": [
+    {
+      "action_id": "ensure-association::assoc-beijing-02",
+      "action": "ENSURE_ASSOCIATION",
+      "order": 1,
+      "node_id": "upf-beijing-02",
+      "session_id": "",
+      "kind": null,
+      "rule_id": null,
+      "mode": "REBUILD",
+      "reason": "PFCP/node restart changed restart state or indicated state loss; re-establish association and rebuild session contexts",
+      "depends_on": [],
+      "parameters": {
+        "association_id": "assoc-beijing-02",
+        "current_state": "UP",
+        "restart_classification": "REBUILD_REQUIRED",
+        "restart_counter": 3,
+        "previous_restart_counter": 2,
+        "state_preserved": false,
+        "idempotency_key": "ensure-association::assoc-beijing-02",
+        "estimated_duration_ms": 220,
+        "dry_run": true
+      },
+      "priority": 0
+    },
+    {
+      "action_id": "rebuild::upf-beijing-02/sess-beijing-restart-002",
+      "action": "REBUILD_SESSION",
+      "order": 2,
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "kind": null,
+      "rule_id": null,
+      "mode": "FULL_SESSION_ESTABLISHMENT",
+      "reason": "Restart classification is REBUILD_REQUIRED; incremental replay cannot restore lost PFCP session state",
+      "depends_on": [
+        "ensure-association::assoc-beijing-02"
+      ],
+      "parameters": {
+        "association_id": "assoc-beijing-02",
+        "restart_event_type": "PFCP_NODE_RESTART",
+        "restart_counter": 3,
+        "rule_ids": {
+          "PDR": [
+            "pdr-bj-001"
+          ],
+          "FAR": [
+            "far-bj-001"
+          ],
+          "QER": [
+            "qer-bj-5qi-6"
+          ]
+        },
+        "message_sequence": [
+          "PFCP_ASSOCIATION_SETUP",
+          "PFCP_SESSION_ESTABLISHMENT",
+          "RULE_VERIFICATION"
+        ],
+        "idempotency_key": "rebuild::upf-beijing-02/sess-beijing-restart-002",
+        "estimated_duration_ms": 320,
+        "dry_run": true
+      },
+      "priority": 2
+    },
+    {
+      "action_id": "verify::upf-beijing-02/sess-beijing-restart-002",
+      "action": "VERIFY_RULES",
+      "order": 3,
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "kind": null,
+      "rule_id": null,
+      "mode": "VERIFY",
+      "reason": "Verify all rebuilt PDR/FAR/QER versions and references after session establishment",
+      "depends_on": [
+        "rebuild::upf-beijing-02/sess-beijing-restart-002"
+      ],
+      "parameters": {
+        "expected_rules": [
+          {
+            "kind": "PDR",
+            "rule_id": "pdr-bj-001",
+            "version": 1
+          },
+          {
+            "kind": "FAR",
+            "rule_id": "far-bj-001",
+            "version": 1
+          },
+          {
+            "kind": "QER",
+            "rule_id": "qer-bj-5qi-6",
+            "version": 2
+          }
+        ],
+        "check_references": true,
+        "check_stale_qer": true,
+        "idempotency_key": "verify::upf-beijing-02/sess-beijing-restart-002",
+        "estimated_duration_ms": 120
+      },
+      "priority": 9
+    },
+    {
+      "action_id": "ensure-association::assoc-shanghai-01",
+      "action": "ENSURE_ASSOCIATION",
+      "order": 4,
+      "node_id": "upf-shanghai-01",
+      "session_id": "",
+      "kind": null,
+      "rule_id": null,
+      "mode": "REPLAY",
+      "reason": "Association reconnected while session state is preserved; verify association and replay idempotent rules",
+      "depends_on": [],
+      "parameters": {
+        "association_id": "assoc-shanghai-01",
+        "current_state": "UP",
+        "restart_classification": "REPLAYABLE",
+        "restart_counter": 7,
+        "previous_restart_counter": 7,
+        "state_preserved": true,
+        "idempotency_key": "ensure-association::assoc-shanghai-01",
+        "estimated_duration_ms": 220,
+        "dry_run": true
+      },
+      "priority": 0
+    },
+    {
+      "action_id": "quarantine::upf-shanghai-01/sess-shanghai-blacklist-003",
+      "action": "QUARANTINE_SESSION",
+      "order": 5,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "kind": null,
+      "rule_id": null,
+      "mode": "MANUAL",
+      "reason": "Session is blacklisted and must not receive automated rule replay: MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE; RECOVERY_ATTEMPTS_EXHAUSTED:3>=3",
+      "depends_on": [
+        "ensure-association::assoc-shanghai-01"
+      ],
+      "parameters": {
+        "blacklist_reasons": [
+          "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+          "RECOVERY_ATTEMPTS_EXHAUSTED:3>=3"
+        ],
+        "recovery_attempts": 3,
+        "missing_rule_ids": [
+          "pdr-manual-003"
+        ],
+        "manual_review_required": true,
+        "traffic_action": "QUARANTINE_OR_DRAIN",
+        "idempotency_key": "quarantine::upf-shanghai-01/sess-shanghai-blacklist-003"
+      },
+      "priority": 1
+    },
+    {
+      "action_id": "repair::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6",
+      "action": "UPDATE_QER",
+      "order": 6,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "kind": "QER",
+      "rule_id": "qer-qos-6",
+      "mode": "IDEMPOTENT_REPLAY",
+      "reason": "PFCP rule result failed with RESOURCE_LIMIT; active rule remains at version 1, desired version 2",
+      "depends_on": [
+        "ensure-association::assoc-shanghai-01"
+      ],
+      "parameters": {
+        "status": "STALE_VERSION",
+        "desired_version": 2,
+        "current_version": 1,
+        "last_cause": "RESOURCE_LIMIT",
+        "reference_order": [
+          "QER",
+          "FAR",
+          "PDR"
+        ],
+        "idempotency_key": "upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6::v2",
+        "estimated_duration_ms": 55,
+        "dry_run": true
+      },
+      "priority": 3
+    },
+    {
+      "action_id": "repair::upf-shanghai-01/sess-shanghai-partial-001::FAR::far-downlink-002",
+      "action": "INSTALL_FAR",
+      "order": 7,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "kind": "FAR",
+      "rule_id": "far-downlink-002",
+      "mode": "IDEMPOTENT_REPLAY",
+      "reason": "No accepted PFCP rule result or active observed installation",
+      "depends_on": [
+        "ensure-association::assoc-shanghai-01"
+      ],
+      "parameters": {
+        "status": "MISSING",
+        "desired_version": 1,
+        "current_version": null,
+        "last_cause": "",
+        "reference_order": [
+          "QER",
+          "FAR",
+          "PDR"
+        ],
+        "idempotency_key": "upf-shanghai-01/sess-shanghai-partial-001::FAR::far-downlink-002::v1",
+        "estimated_duration_ms": 50,
+        "dry_run": true
+      },
+      "priority": 4
+    },
+    {
+      "action_id": "repair::upf-shanghai-01/sess-shanghai-partial-001::PDR::pdr-downlink-002",
+      "action": "INSTALL_PDR",
+      "order": 8,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "kind": "PDR",
+      "rule_id": "pdr-downlink-002",
+      "mode": "IDEMPOTENT_REPLAY",
+      "reason": "PFCP rule result rejected: TEMPORARY_FAILURE",
+      "depends_on": [
+        "ensure-association::assoc-shanghai-01",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::FAR::far-downlink-002"
+      ],
+      "parameters": {
+        "status": "FAILED",
+        "desired_version": 1,
+        "current_version": null,
+        "last_cause": "TEMPORARY_FAILURE",
+        "reference_order": [
+          "QER",
+          "FAR",
+          "PDR"
+        ],
+        "idempotency_key": "upf-shanghai-01/sess-shanghai-partial-001::PDR::pdr-downlink-002::v1",
+        "estimated_duration_ms": 60,
+        "dry_run": true
+      },
+      "priority": 5
+    },
+    {
+      "action_id": "delete-obsolete::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-legacy-default",
+      "action": "DELETE_OBSOLETE_RULE",
+      "order": 9,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "kind": "QER",
+      "rule_id": "qer-legacy-default",
+      "mode": "CLEANUP",
+      "reason": "Remove active rule that is no longer in the desired configuration",
+      "depends_on": [
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::FAR::far-downlink-002",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::PDR::pdr-downlink-002"
+      ],
+      "parameters": {
+        "current_version": 1,
+        "active": true,
+        "idempotency_key": "delete-obsolete::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-legacy-default",
+        "estimated_duration_ms": 35,
+        "dry_run": true
+      },
+      "priority": 8
+    },
+    {
+      "action_id": "verify::upf-shanghai-01/sess-shanghai-partial-001",
+      "action": "VERIFY_RULES",
+      "order": 10,
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "kind": null,
+      "rule_id": null,
+      "mode": "VERIFY",
+      "reason": "Confirm installed versions, PDR-to-FAR/QER references and absence of stale QER",
+      "depends_on": [
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::FAR::far-downlink-002",
+        "repair::upf-shanghai-01/sess-shanghai-partial-001::PDR::pdr-downlink-002",
+        "delete-obsolete::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-legacy-default"
+      ],
+      "parameters": {
+        "expected_rules": [
+          {
+            "kind": "PDR",
+            "rule_id": "pdr-uplink-001",
+            "version": 1
+          },
+          {
+            "kind": "PDR",
+            "rule_id": "pdr-downlink-002",
+            "version": 1
+          },
+          {
+            "kind": "FAR",
+            "rule_id": "far-uplink-001",
+            "version": 1
+          },
+          {
+            "kind": "FAR",
+            "rule_id": "far-downlink-002",
+            "version": 1
+          },
+          {
+            "kind": "QER",
+            "rule_id": "qer-qos-6",
+            "version": 2
+          }
+        ],
+        "check_references": true,
+        "check_stale_qer": true,
+        "expected_obsolete_removals": [
+          {
+            "kind": "QER",
+            "rule_id": "qer-legacy-default"
+          }
+        ],
+        "idempotency_key": "verify::upf-shanghai-01/sess-shanghai-partial-001",
+        "estimated_duration_ms": 120
+      },
+      "priority": 9
+    }
+  ],
+  "traffic_policy": {
+    "incomplete_session_business_traffic": "ZERO",
+    "gate_enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+    "unknown_session_default": "DROP_ALL",
+    "readiness_requires": [
+      "association_up",
+      "all_desired_rules_installed_at_desired_version",
+      "pdr_to_far_qer_references_resolved",
+      "no_active_obsolete_routing_rules",
+      "no_restart_rebuild_pending",
+      "not_blacklisted"
+    ]
+  },
+  "traffic_gates": [
+    {
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "association_id": "assoc-shanghai-01",
+      "control_plane_accepted": true,
+      "user_plane_ready": false,
+      "traffic_allowed": false,
+      "decision": "DROP_ALL",
+      "gate_mode": "CLOSED",
+      "gate_action": "CLOSE_GATE_DROP_ALL",
+      "traffic_action": "DROP_ALL",
+      "business_traffic": "ZERO",
+      "reopens_after_verify": true,
+      "reason_codes": [
+        "RULE_FAILED",
+        "RULE_MISSING",
+        "RULE_STALE_VERSION",
+        "DEPENDENCY_STALE_VERSION",
+        "DEPENDENCY_MISSING"
+      ],
+      "reasons": [
+        "PDR pdr-downlink-002 is FAILED",
+        "FAR far-downlink-002 is MISSING",
+        "QER qer-qos-6 is STALE_VERSION",
+        "PDR pdr-uplink-001 depends on QER qer-qos-6 with status STALE_VERSION",
+        "PDR pdr-downlink-002 depends on FAR far-downlink-002 with status MISSING",
+        "PDR pdr-downlink-002 depends on QER qer-qos-6 with status STALE_VERSION"
+      ],
+      "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+      "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-partial-001"
+    },
+    {
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "association_id": "assoc-beijing-02",
+      "control_plane_accepted": true,
+      "user_plane_ready": false,
+      "traffic_allowed": false,
+      "decision": "DROP_ALL",
+      "gate_mode": "CLOSED",
+      "gate_action": "CLOSE_GATE_DROP_ALL",
+      "traffic_action": "DROP_ALL",
+      "business_traffic": "ZERO",
+      "reopens_after_verify": true,
+      "reason_codes": [
+        "REBUILD_REQUIRED"
+      ],
+      "reasons": [
+        "Restart invalidated the user-plane rule state; the session must be fully rebuilt and verified before traffic is allowed"
+      ],
+      "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+      "idempotency_key": "traffic-gate::upf-beijing-02/sess-beijing-restart-002"
+    },
+    {
+      "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "association_id": "assoc-shanghai-01",
+      "control_plane_accepted": true,
+      "user_plane_ready": false,
+      "traffic_allowed": false,
+      "decision": "QUARANTINE",
+      "gate_mode": "CLOSED",
+      "gate_action": "QUARANTINE_OR_DRAIN",
+      "traffic_action": "QUARANTINE_DRAIN",
+      "business_traffic": "ZERO",
+      "reopens_after_verify": false,
+      "reason_codes": [
+        "BLACKLISTED"
+      ],
+      "reasons": [
+        "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+        "RECOVERY_ATTEMPTS_EXHAUSTED:3>=3"
+      ],
+      "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+      "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-blacklist-003"
+    }
+  ],
+  "traffic_control": [
+    {
+      "control_id": "traffic-control::upf-beijing-02/sess-beijing-restart-002::CLOSE_GATE_DROP_ALL",
+      "order": 1,
+      "domain": "TRAFFIC_GATE",
+      "action": "CLOSE_GATE_DROP_ALL",
+      "phase": "CLOSE_BEFORE_RECOVERY",
+      "node_id": "upf-beijing-02",
+      "session_id": "sess-beijing-restart-002",
+      "session_key": "upf-beijing-02/sess-beijing-restart-002",
+      "decision": "DROP_ALL",
+      "traffic_action": "DROP_ALL",
+      "depends_on": [],
+      "parameters": {
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "business_traffic": "ZERO",
+        "reason_codes": [
+          "REBUILD_REQUIRED"
+        ],
+        "idempotency_key": "traffic-gate::upf-beijing-02/sess-beijing-restart-002",
+        "reopens_after_verify": true,
+        "dry_run": true
+      }
+    },
+    {
+      "control_id": "traffic-control::upf-shanghai-01/sess-shanghai-partial-001::CLOSE_GATE_DROP_ALL",
+      "order": 2,
+      "domain": "TRAFFIC_GATE",
+      "action": "CLOSE_GATE_DROP_ALL",
+      "phase": "CLOSE_BEFORE_RECOVERY",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-partial-001",
+      "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+      "decision": "DROP_ALL",
+      "traffic_action": "DROP_ALL",
+      "depends_on": [],
+      "parameters": {
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "business_traffic": "ZERO",
+        "reason_codes": [
+          "RULE_FAILED",
+          "RULE_MISSING",
+          "RULE_STALE_VERSION",
+          "DEPENDENCY_STALE_VERSION",
+          "DEPENDENCY_MISSING"
+        ],
+        "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-partial-001",
+        "reopens_after_verify": true,
+        "dry_run": true
+      }
+    },
+    {
+      "control_id": "traffic-control::upf-shanghai-01/sess-shanghai-blacklist-003::QUARANTINE_OR_DRAIN",
+      "order": 3,
+      "domain": "TRAFFIC_GATE",
+      "action": "QUARANTINE_OR_DRAIN",
+      "phase": "QUARANTINE_NOW",
+      "node_id": "upf-shanghai-01",
+      "session_id": "sess-shanghai-blacklist-003",
+      "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+      "decision": "QUARANTINE",
+      "traffic_action": "QUARANTINE_DRAIN",
+      "depends_on": [],
+      "parameters": {
+        "enforcement_point": "UPF_INGRESS_BEFORE_PDR_MATCH",
+        "business_traffic": "ZERO",
+        "reason_codes": [
+          "BLACKLISTED"
+        ],
+        "idempotency_key": "traffic-gate::upf-shanghai-01/sess-shanghai-blacklist-003",
+        "reopens_after_verify": false,
+        "dry_run": true
+      }
+    }
+  ],
+  "recovery_sla": {
+    "schema": "pfcp-recovery-sla/1.0",
+    "limit_seconds": 2.0,
+    "limit_ms": 2000,
+    "gate_open_duration_ms": 15,
+    "step_duration_ms": {
+      "DELETE_OBSOLETE_RULE": 35,
+      "ENSURE_ASSOCIATION": 220,
+      "INSTALL_FAR": 50,
+      "INSTALL_PDR": 60,
+      "INSTALL_QER": 55,
+      "QUARANTINE_SESSION": 0,
+      "REBUILD_SESSION": 320,
+      "UPDATE_FAR": 50,
+      "UPDATE_PDR": 60,
+      "UPDATE_QER": 55,
+      "VERIFY_RULES": 120
+    },
+    "per_session": [
+      {
+        "session_key": "upf-shanghai-01/sess-shanghai-partial-001",
+        "status": "PARTIAL",
+        "recovery_mode": "IDEMPOTENT_REPLAY",
+        "estimated_first_packet_ms": 505,
+        "measured_first_packet_ms": null,
+        "sla_limit_ms": 2000,
+        "sla_met": true,
+        "critical_path": [
+          "ensure-association::assoc-shanghai-01",
+          "repair::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-qos-6",
+          "repair::upf-shanghai-01/sess-shanghai-partial-001::PDR::pdr-downlink-002",
+          "delete-obsolete::upf-shanghai-01/sess-shanghai-partial-001::QER::qer-legacy-default",
+          "verify::upf-shanghai-01/sess-shanghai-partial-001"
+        ],
+        "critical_path_ms": 490,
+        "gate_open_ms": 15,
+        "note": "Critical path is dependency-ordered; independent QER/FAR steps may run in parallel."
+      },
+      {
+        "session_key": "upf-beijing-02/sess-beijing-restart-002",
+        "status": "REBUILD_REQUIRED",
+        "recovery_mode": "FULL_REBUILD",
+        "estimated_first_packet_ms": 675,
+        "measured_first_packet_ms": null,
+        "sla_limit_ms": 2000,
+        "sla_met": true,
+        "critical_path": [
+          "ensure-association::assoc-beijing-02",
+          "rebuild::upf-beijing-02/sess-beijing-restart-002",
+          "verify::upf-beijing-02/sess-beijing-restart-002"
+        ],
+        "critical_path_ms": 660,
+        "gate_open_ms": 15,
+        "note": "Critical path is dependency-ordered; independent QER/FAR steps may run in parallel."
+      },
+      {
+        "session_key": "upf-shanghai-01/sess-shanghai-blacklist-003",
+        "status": "BLACKLISTED",
+        "recovery_mode": "QUARANTINE_MANUAL",
+        "estimated_first_packet_ms": null,
+        "measured_first_packet_ms": null,
+        "sla_limit_ms": 2000,
+        "sla_met": null,
+        "critical_path": [
+          "quarantine::upf-shanghai-01/sess-shanghai-blacklist-003"
+        ],
+        "critical_path_ms": 0,
+        "note": "Blacklisted session requires manual intervention; no automatic traffic restore."
+      }
+    ],
+    "worst_case_estimated_first_packet_ms": 675,
+    "all_estimated_within_sla": true,
+    "measurement_note": "Estimates use modeled bounded step durations; the acceptance simulator reports measured virtual-clock values."
+  },
+  "duplicate_sessions": [],
+  "warnings": []
+}

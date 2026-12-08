@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfcp-session-state-validator"
+version = "1.0.0"
+description = "Offline PFCP PDR/FAR/QER state validation and recovery planning"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["pfcp_state*"]

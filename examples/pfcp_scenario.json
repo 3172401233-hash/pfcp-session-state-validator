@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "description": "Offline PFCP reconciliation example. It contains no network endpoint and must not be sent to a real core network.",
+  "policy": {
+    "max_recovery_attempts": 3,
+    "blacklist_on_exhausted_attempts": true
+  },
+  "associations": [
+    {
+      "association_id": "assoc-shanghai-01",
+      "node_id": "upf-shanghai-01",
+      "smf_node_id": "smf-shanghai-01",
+      "state": "UP",
+      "restart_counter": 7,
+      "previous_restart_counter": 7,
+      "state_preserved": true
+    },
+    {
+      "association_id": "assoc-beijing-02",
+      "node_id": "upf-beijing-02",
+      "smf_node_id": "smf-beijing-02",
+      "state": "UP",
+      "restart_counter": 3,
+      "previous_restart_counter": 2,
+      "state_preserved": false
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "sess-shanghai-partial-001",
+      "node_id": "upf-shanghai-01",
+      "association_id": "assoc-shanghai-01",
+      "priority": 100,
+      "ue_ip_address": "10.20.30.40",
+      "recovery_attempts": 1,
+      "pdr": [
+        {
+          "rule_id": "pdr-uplink-001",
+          "version": 1,
+          "precedence": 100,
+          "source_interface": "ACCESS",
+          "teid": "0x1A2B3C4D",
+          "ue_ip_address": "10.20.30.40",
+          "far_id": "far-uplink-001",
+          "qer_id": "qer-qos-6"
+        },
+        {
+          "rule_id": "pdr-downlink-002",
+          "version": 1,
+          "precedence": 110,
+          "source_interface": "CORE",
+          "teid": "0x4D3C2B1A",
+          "ue_ip_address": "10.20.30.40",
+          "far_id": "far-downlink-002",
+          "qer_id": "qer-qos-6"
+        }
+      ],
+      "far": [
+        {
+          "rule_id": "far-uplink-001",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE",
+          "outer_header_creation": "GTP_U_IPV4"
+        },
+        {
+          "rule_id": "far-downlink-002",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "ACCESS",
+          "outer_header_creation": "GTP_U_IPV4"
+        }
+      ],
+      "qer": [
+        {
+          "rule_id": "qer-qos-6",
+          "version": 2,
+          "gate_status": "OPEN",
+          "qos_flow_id": 6,
+          "maximum_bitrate_uplink": 1000000,
+          "maximum_bitrate_downlink": 5000000,
+          "guaranteed_bitrate_uplink": 256000,
+          "guaranteed_bitrate_downlink": 1024000
+        }
+      ],
+      "responses": [
+        {
+          "message_type": "SESSION_ESTABLISHMENT_RESPONSE",
+          "overall_cause": "REQUEST_ACCEPTED",
+          "at": "2026-12-07T09:00:00+08:00",
+          "rule_results": [
+            {
+              "kind": "PDR",
+              "rule_id": "pdr-uplink-001",
+              "cause": "REQUEST_ACCEPTED",
+              "version": 1
+            },
+            {
+              "kind": "FAR",
+              "rule_id": "far-uplink-001",
+              "cause": "REQUEST_ACCEPTED",
+              "version": 1
+            },
+            {
+              "kind": "QER",
+              "rule_id": "qer-qos-6",
+              "cause": "RESOURCE_LIMIT",
+              "ok": false,
+              "detail": "new QoS rates cannot be reserved"
+            },
+            {
+              "kind": "PDR",
+              "rule_id": "pdr-downlink-002",
+              "cause": "TEMPORARY_FAILURE",
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "qer": [
+          {
+            "rule_id": "qer-qos-6",
+            "version": 1,
+            "active": true,
+            "gate_status": "OPEN",
+            "maximum_bitrate_uplink": 512000,
+            "maximum_bitrate_downlink": 2000000
+          },
+          {
+            "rule_id": "qer-legacy-default",
+            "version": 1,
+            "active": true,
+            "gate_status": "OPEN"
+          }
+        ]
+      }
+    },
+    {
+      "session_id": "sess-beijing-restart-002",
+      "node_id": "upf-beijing-02",
+      "association_id": "assoc-beijing-02",
+      "priority": 90,
+      "ue_ip_address": "10.40.50.60",
+      "pdr": [
+        {
+          "rule_id": "pdr-bj-001",
+          "version": 1,
+          "precedence": 100,
+          "source_interface": "ACCESS",
+          "teid": "0x77AA0001",
+          "ue_ip_address": "10.40.50.60",
+          "far_id": "far-bj-001",
+          "qer_id": "qer-bj-5qi-6"
+        }
+      ],
+      "far": [
+        {
+          "rule_id": "far-bj-001",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE",
+          "outer_header_creation": "GTP_U_IPV4"
+        }
+      ],
+      "qer": [
+        {
+          "rule_id": "qer-bj-5qi-6",
+          "version": 2,
+          "gate_status": "OPEN",
+          "qos_flow_id": 6,
+          "maximum_bitrate_uplink": 800000,
+          "maximum_bitrate_downlink": 4000000
+        }
+      ],
+      "responses": [
+        {
+          "message_type": "SESSION_ESTABLISHMENT_RESPONSE",
+          "overall_cause": "REQUEST_ACCEPTED",
+          "at": "2026-12-07T08:30:00+08:00",
+          "rule_results": [
+            {"kind": "PDR", "rule_id": "pdr-bj-001", "cause": "REQUEST_ACCEPTED"},
+            {"kind": "FAR", "rule_id": "far-bj-001", "cause": "REQUEST_ACCEPTED"},
+            {"kind": "QER", "rule_id": "qer-bj-5qi-6", "cause": "REQUEST_ACCEPTED", "version": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "sess-shanghai-blacklist-003",
+      "node_id": "upf-shanghai-01",
+      "association_id": "assoc-shanghai-01",
+      "priority": 10,
+      "recovery_attempts": 3,
+      "blacklisted": true,
+      "blacklist_reason": "MANUAL_BLACKLIST_AFTER_REPEATED_PDR_FAILURE",
+      "ue_ip_address": "10.20.30.99",
+      "pdr": [
+        {
+          "rule_id": "pdr-manual-003",
+          "version": 1,
+          "precedence": 200,
+          "source_interface": "ACCESS",
+          "teid": "0x99BB0003",
+          "ue_ip_address": "10.20.30.99",
+          "far_id": "far-manual-003",
+          "qer_id": "qer-manual-7"
+        }
+      ],
+      "far": [
+        {
+          "rule_id": "far-manual-003",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE"
+        }
+      ],
+      "qer": [
+        {
+          "rule_id": "qer-manual-7",
+          "version": 1,
+          "gate_status": "OPEN",
+          "qos_flow_id": 7
+        }
+      ],
+      "responses": [
+        {
+          "message_type": "SESSION_ESTABLISHMENT_RESPONSE",
+          "overall_cause": "REQUEST_ACCEPTED",
+          "rule_results": [
+            {"kind": "FAR", "rule_id": "far-manual-003", "cause": "REQUEST_ACCEPTED"},
+            {"kind": "QER", "rule_id": "qer-manual-7", "cause": "REQUEST_ACCEPTED"},
+            {"kind": "PDR", "rule_id": "pdr-manual-003", "cause": "RESOURCE_LIMIT", "ok": false}
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "type": "ASSOCIATION_RECONNECTED",
+      "node_id": "upf-shanghai-01",
+      "association_id": "assoc-shanghai-01",
+      "at": "2026-12-07T09:05:00+08:00",
+      "restarted": false,
+      "state_preserved": true
+    },
+    {
+      "sequence": 2,
+      "type": "PFCP_NODE_RESTART",
+      "node_id": "upf-beijing-02",
+      "association_id": "assoc-beijing-02",
+      "at": "2026-12-07T09:10:00+08:00",
+      "restarted": true,
+      "restart_counter": 3,
+      "previous_restart_counter": 2,
+      "state_preserved": false
+    }
+  ]
+}

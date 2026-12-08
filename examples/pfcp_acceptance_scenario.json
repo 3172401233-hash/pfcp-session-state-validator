@@ -1,0 +1,156 @@
+{
+  "schema_version": "pfcp-acceptance-scenario/1.0",
+  "description": "Acceptance-style partial response: establishment accepted, QER stale at v1 and one PDR/FAR missing. The dataplane.initial_rules block models what the UPF actually has before recovery. Run: python3 -m pfcp_state.simulator --input examples/pfcp_acceptance_scenario.json",
+  "node_id": "upf-acceptance-demo",
+  "association": {
+    "association_id": "assoc-acceptance-demo",
+    "node_id": "upf-acceptance-demo",
+    "state": "UP"
+  },
+  "events": [
+    {
+      "type": "ASSOCIATION_RECONNECTED",
+      "node_id": "upf-acceptance-demo",
+      "association_id": "assoc-acceptance-demo",
+      "restarted": false,
+      "state_preserved": true
+    }
+  ],
+  "policy": {
+    "max_recovery_attempts": 3,
+    "recovery_sla_limit_ms": 2000
+  },
+  "dataplane": {
+    "initial_rules": [
+      {
+        "session_key": "upf-acceptance-demo/sess-acceptance",
+        "kind": "PDR",
+        "rule_id": "pdr-ok",
+        "version": 1,
+        "spec": {
+          "rule_id": "pdr-ok",
+          "version": 1,
+          "precedence": 100,
+          "source_interface": "ACCESS",
+          "teid": "0x1001",
+          "ue_ip_address": "10.30.0.1",
+          "far_id": "far-ok",
+          "qer_id": "qer-qos"
+        }
+      },
+      {
+        "session_key": "upf-acceptance-demo/sess-acceptance",
+        "kind": "FAR",
+        "rule_id": "far-ok",
+        "version": 1,
+        "spec": {
+          "rule_id": "far-ok",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE",
+          "outer_header_creation": "GTP_U_IPV4",
+          "tunnel_id": "tun-demo-ok",
+          "outer_teid": "0xA101"
+        }
+      },
+      {
+        "session_key": "upf-acceptance-demo/sess-acceptance",
+        "kind": "QER",
+        "rule_id": "qer-qos",
+        "version": 1,
+        "spec": {
+          "rule_id": "qer-qos",
+          "version": 1,
+          "gate_status": "OPEN",
+          "maximum_bitrate_downlink": 2000000
+        }
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "session_id": "sess-acceptance",
+      "node_id": "upf-acceptance-demo",
+      "association_id": "assoc-acceptance-demo",
+      "priority": 100,
+      "ue_ip_address": "10.30.0.1",
+      "pdr": [
+        {
+          "rule_id": "pdr-ok",
+          "version": 1,
+          "precedence": 100,
+          "source_interface": "ACCESS",
+          "teid": "0x1001",
+          "ue_ip_address": "10.30.0.1",
+          "far_id": "far-ok",
+          "qer_id": "qer-qos"
+        },
+        {
+          "rule_id": "pdr-bad",
+          "version": 1,
+          "precedence": 110,
+          "source_interface": "ACCESS",
+          "teid": "0x1002",
+          "ue_ip_address": "10.30.0.2",
+          "far_id": "far-bad",
+          "qer_id": "qer-qos"
+        }
+      ],
+      "far": [
+        {
+          "rule_id": "far-ok",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE",
+          "outer_header_creation": "GTP_U_IPV4",
+          "tunnel_id": "tun-demo-ok",
+          "outer_teid": "0xA101"
+        },
+        {
+          "rule_id": "far-bad",
+          "version": 1,
+          "apply_action": "FORWARD",
+          "destination_interface": "CORE",
+          "outer_header_creation": "GTP_U_IPV4",
+          "tunnel_id": "tun-demo-bad",
+          "outer_teid": "0xB202"
+        }
+      ],
+      "qer": [
+        {
+          "rule_id": "qer-qos",
+          "version": 2,
+          "gate_status": "OPEN",
+          "qos_flow_id": 6,
+          "maximum_bitrate_uplink": 1000000,
+          "maximum_bitrate_downlink": 5000000
+        }
+      ],
+      "responses": [
+        {
+          "message_type": "SESSION_ESTABLISHMENT_RESPONSE",
+          "overall_cause": "REQUEST_ACCEPTED",
+          "at": "2026-12-09T09:00:00+08:00",
+          "rule_results": [
+            {"kind": "PDR", "rule_id": "pdr-ok", "cause": "REQUEST_ACCEPTED", "version": 1},
+            {"kind": "FAR", "rule_id": "far-ok", "cause": "REQUEST_ACCEPTED", "version": 1},
+            {"kind": "QER", "rule_id": "qer-qos", "cause": "RESOURCE_LIMIT", "ok": false, "detail": "new QoS rates cannot be reserved"},
+            {"kind": "PDR", "rule_id": "pdr-bad", "cause": "TEMPORARY_FAILURE", "ok": false}
+          ]
+        }
+      ],
+      "observed": {
+        "qer": [
+          {
+            "rule_id": "qer-qos",
+            "version": 1,
+            "active": true,
+            "gate_status": "OPEN",
+            "maximum_bitrate_uplink": 512000,
+            "maximum_bitrate_downlink": 2000000
+          }
+        ]
+      }
+    }
+  ]
+}
